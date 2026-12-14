@@ -1,0 +1,127 @@
+body{
+	background-color: rgb(249, 249, 249);
+}
+
+.container {
+    font-family: Arial, Helvetica;
+    width: 100%;
+    margin: 0;
+	padding: 0;
+	position: relative;
+	background-color: transparent;
+}
+
+.content {
+	padding: 20px;
+	max-width: 1200px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+#header{
+	background-color: #FFF;
+}
+
+#header .logo{
+	display: block;
+}
+
+#header{
+	position: relative;
+}
+
+.container .content{
+	max-width: 1200px;
+	padding: 40px;
+}
+
+#header .menu{
+	margin-left: 10px;
+	margin-right: 10px;
+	font-family: Arial;
+}
+
+#header .menu li a{
+	padding: 10px 15px;
+	text-transform: uppercase;
+	font-weight: bolder;
+	color: rgb(101, 101, 101);
+}
+
+.card{
+	padding: 5px;
+}
+
+.card .button{
+	margin-top: 5px;
+	margin-bottom: 5px;
+}
+
+.card .btn-buy{
+	text-align: center;
+	display: block;
+	border-radius: 13px;
+	padding: 15px;
+	background-color: rgba(33, 36, 80, 0.742);
+	color: rgb(236, 236, 236);
+	text-transform: uppercase;
+	text-decoration: solid;
+	font-weight: bold;
+}
+
+.superCard .options{
+	margin: 1px;
+}
+
+.superCard .options li{
+	margin-top: 10px;
+}
+
+.superCard .btn-buy{
+	text-align: right;
+	display: block;
+	border-radius: 11px;
+	padding: 12px;
+	background-color: rgba(0, 0, 0, 0.865);
+	color: rgb(236, 236, 236);
+	text-transform: uppercase;
+	text-decoration: solid;
+}
+
+.superCard .btn-buy:hover {
+	color: #FFF;
+}
+
+.options{
+	padding: 0px;
+}
+
+@media screen and (max-width: 1280px){
+
+	
+	
+}
+
+@media screen and (max-width: 430px){
+
+	.offset-2{
+		margin-left: 0;
+	}
+
+}
+
+@media (min-width: 320px) and (max-width: 463px){
+	
+	.offset-2{
+		margin-left: 0;
+	}
+
+}
+
+@media (max-width: 1024px) {
+	
+	.offset-2{
+		margin-left: 0;
+	}
+
+}

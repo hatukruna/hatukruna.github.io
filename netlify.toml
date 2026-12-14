@@ -1,0 +1,6 @@
+[build]
+  command = "node src/index.js && next build"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"

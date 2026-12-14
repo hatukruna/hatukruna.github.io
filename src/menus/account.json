@@ -1,0 +1,26 @@
+{
+  "title": "User menu",
+  "slug": "navbar",
+  "body": [
+    {
+      "order": 1,
+      "title": "Mi cuenta",
+      "slug": "/account"
+    },
+    {
+      "order": 2,
+      "title": "Mashkuna",
+      "slug": "/search"
+    },
+    {
+      "order": 3,
+      "title": "Login",
+      "slug": "/login"
+    },
+    {
+      "order": 3,
+      "title": "Register",
+      "slug": "/register"
+    }
+  ]
+}

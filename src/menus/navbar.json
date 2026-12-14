@@ -1,0 +1,16 @@
+{
+  "title": "Main menu",
+  "slug": "navbar",
+  "body": [
+    {
+      "order": 1,
+      "title": "Rikuna",
+      "slug": "/"
+    },
+    {
+      "order": 2,
+      "title": "Mashkuna",
+      "slug": "/search"
+    }
+  ]
+}
