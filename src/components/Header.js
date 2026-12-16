@@ -27,7 +27,7 @@ export default function Header(){
     }, [pathname])
 
     return <div id='header'>
-        <div className='content'>
+        <div className='content format'>
             <div className='navbar'>
                 <div className='nav-brand'>
                     <Link title='Hatuk' href='/'><img style={{width:60}} src='/logo.svg'></img></Link>

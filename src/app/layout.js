@@ -4,8 +4,8 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 
 export const metadata = {
-  title: 'Playec - Videojuegos',
-  description: 'Tienda de videojuegos en Tungurahua Ecuador.',
+  title: 'Hatuk - Kichwa Red',
+  description: 'Kichwa shimi red runakunas',
 }
 
 export default function RootLayout({ children }) {

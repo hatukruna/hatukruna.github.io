@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import PostFeed from '@/components/PostFeed'
+import Avatar from '@/components/Avatar'
 
 export default function UserProfile({ slug }) {
   const [state, setState] = useState({ status: 'loading' })
@@ -52,8 +53,13 @@ export default function UserProfile({ slug }) {
   return (
     <div className='width-750'>
       <div className='box'>
-        <h3 className='box-title'>{state.user.username}</h3>
-        <p className='box-text'>Miembro desde el {date}</p>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+          <Avatar url={state.user.avatar_url} username={state.user.username} size={96} />
+          <div>
+            <h3 className='box-title'>{state.user.username}</h3>
+            <p className='box-text'>Miembro desde el {date}</p>
+          </div>
+        </div>
       </div>
 
       <h3 className='box'>Publicaciones</h3>

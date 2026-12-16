@@ -68,7 +68,7 @@ export default function PostCard({ post, canEdit = false, onSave }) {
             />
           ) : (
             <p style={styles.text}>
-              <PostText text={post.content} />
+              <PostText text={post.content} />  
             </p>
           )}
           <p style={styles.meta}>

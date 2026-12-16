@@ -2,5 +2,15 @@
   "slug": "/",
   "body": "<p>Shamupay kaymu Nukuchi tantanukunku Salasaka puras.</p>",
   "title": "Shamupaychi tukikuna",
-  "thumbnail": "/images/cover.png"
+  "thumbnail": "/images/cover.png",
+  "features": [ {
+    "title": "Ñukuchik yuyi",
+    "text": "Comparte lo que piensas con la comunidad en un par de lineas."
+  }, {
+    "title": "Ñukuchi ruri",
+    "text": "Entra participa y comenta lo que hacen los demás."
+  }, {
+    "title": "Ñukuchi shimi",
+    "text": "Crea tu perfil y habla en nuestro idioma."
+  } ]
 }

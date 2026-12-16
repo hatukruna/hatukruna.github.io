@@ -2,8 +2,8 @@ import Link from 'next/link'
 import PostDetail from '@/components/PostDetail'
 
 export const metadata = {
-  title: 'Post | Hatuk',
-  description: 'Publicación de la comunidad Hatuk.',
+  title: 'Publicaciones | Hatuk',
+  description: 'Publicación de la comunidad.',
 }
 
 export default async function PostPage({ params }) {

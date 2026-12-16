@@ -1,15 +1,15 @@
 import LoginForm from '@/components/LoginForm'
 
 export const metadata = {
-  title: 'Login page',
-  description: 'Sign in to community Hatuc.',
+  title: 'Página de sesión',
+  description: 'Inicia sesión en Hatuk.',
 }
 
 export default async function Login() {
   return (
     <div className='container'>
       <div className='content'>
-        <h3 className='page-title text-center'>Login form</h3>
+        <h3 className='page-title text-center'>Entrar</h3>
         <LoginForm />
       </div>
     </div>

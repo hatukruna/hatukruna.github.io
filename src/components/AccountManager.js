@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
+import AvatarUploader from '@/components/AvatarUploader'
 
 const USERNAME_RE = /^[A-Za-z0-9_]{3,20}$/
 
@@ -185,6 +186,9 @@ export default function AccountManager() {
         Sesión iniciada como <strong>{user.username}</strong> ·{' '}
         <a href={`/user/${user.username}`}>Ver mi perfil</a>
       </p>
+
+      {/* Foto de perfil */}
+      <AvatarUploader username={user.username} initialUrl={user.avatar_url} />
 
       {/* Cambiar nombre de usuario */}
       <form className='form' onSubmit={handleUsername} noValidate>

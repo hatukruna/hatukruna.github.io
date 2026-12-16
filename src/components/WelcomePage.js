@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 
 const SITE_NAME = 'Hatuk'
-const BRAND = 'rgba(33, 36, 80, 0.742)' // mismo color que .card .btn-buy en custom.css
+const BRAND = 'rgba(33, 33, 45, 0.742)' // mismo color que .card .btn-buy en custom.css
 
 // Solo los retoques que base.css y custom.css no cubren
 const styles = {
@@ -28,24 +28,11 @@ const styles = {
   small: { fontSize: 14, color: '#656565' },
 }
 
-const features = [
-  {
-    title: 'Publica tus ideas',
-    text: 'Comparte lo que piensas con toda la comunidad en un par de líneas.',
-  },
-  {
-    title: 'Comenta y responde',
-    text: 'Entra en la conversación y comenta lo que publican los demás.',
-  },
-  {
-    title: 'Forma parte de la comunidad',
-    text: `Crea tu perfil en ${SITE_NAME} y empieza a participar hoy mismo.`,
-  },
-]
-
 // Con sesión iniciada muestra `children` (el contenido normal del inicio);
 // sin sesión muestra la bienvenida.
-export default function WelcomePage({ children }) {
+export default function WelcomePage({ children, data }) {
+  
+  const features = data.features
   const [auth, setAuth] = useState('loading') // 'loading' | 'in' | 'out'
 
   useEffect(() => {
@@ -65,7 +52,7 @@ export default function WelcomePage({ children }) {
 
   return (
     <div className='container'>
-      <div className='content'>
+      <div className='content format'>
         <div className='row' style={styles.hero}>
           <div className='col-6 text-center'>
             <img src='/logo.svg' alt={SITE_NAME} style={styles.logo} />
@@ -75,7 +62,7 @@ export default function WelcomePage({ children }) {
             <h1 style={styles.headline}>Shamuychi Kichwa Shimi Rimari</h1>
             <h3 style={styles.subline}>Te damos la bienvenida a {SITE_NAME}. Únete hoy.</h3>
 
-            <div className='card' style={styles.cta}>
+            <div className='card center' style={styles.cta}>
               <Link href='/register' className='btn-buy' style={styles.ctaButton}>
                 Crear cuenta
               </Link>
@@ -96,8 +83,8 @@ export default function WelcomePage({ children }) {
         <hr />
 
         <div className='row'>
-          {features.map((feature) => (
-            <div className='col-4' key={feature.title}>
+          {features.map((feature, index) => (
+            <div className='col-4' key={index}>
               <div className='box'>
                 <h3 className='box-title'>{feature.title}</h3>
                 <p className='box-text'>{feature.text}</p>

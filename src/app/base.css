@@ -309,14 +309,12 @@ body p{
 }
 
 .list{
-	list-style: none;
-	list-style-type: none;
+	list-style-type: disc;
 	margin: 0;
 }
 
 .list li{
-	list-style-type: none;
-	display: block;
+	display: default;
 }
 
 /* Simple menu style */
@@ -967,7 +965,7 @@ hr{
 }
 
 .box{
-	margin: 10px 15px;
+	margin: 5px 0px;
 }
 
 .box .box-title{

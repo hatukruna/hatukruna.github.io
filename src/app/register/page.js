@@ -1,8 +1,8 @@
 import RegisterForm from '@/components/RegisterForm'
 
 export const metadata = {
-  title: 'Register page',
-  description: 'Here to join community Hatuc.',
+  title: 'Página de registro',
+  description: 'Aquí puedes unirte a la comunidad.',
 }
 
 export default async function Home() {

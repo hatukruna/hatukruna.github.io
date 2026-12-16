@@ -4,7 +4,7 @@ export async function generateMetadata({ params }) {
   const { slug } = await params
   return {
     title: `${slug} | Hatuc`,
-    description: `Perfil de ${slug} en la comunidad Hatuc.`,
+    description: `Perfil de ${slug}.`,
   }
 }
 

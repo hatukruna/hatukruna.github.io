@@ -1,4 +1,5 @@
 import { supabase } from "../lib/supabase.mjs";
+import { withAvatar } from "../lib/avatar.mjs";
 
 const USERNAME_RE = /^[A-Za-z0-9_]{3,20}$/;
 
@@ -18,7 +19,7 @@ export default async (req, context) => {
   // de cada post y sirve para pedir /api/posts?user_id=
   const { data, error } = await supabase
     .from("users")
-    .select("id, username, created_at")
+    .select("id, username, avatar_path, created_at")
     .eq("username", slug)
     .maybeSingle();
 
@@ -28,7 +29,7 @@ export default async (req, context) => {
   }
   if (!data) return json({ error: "Usuario no encontrado" }, 404);
 
-  return json({ user: data });
+  return json({ user: withAvatar(data) });
 };
 
 export const config = { path: "/api/user/:slug" };

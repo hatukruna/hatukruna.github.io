@@ -5,9 +5,10 @@ import {
   sessionCookie,
   clearSessionCookie,
 } from "../lib/session.mjs";
+import { withAvatar, removeUserAvatars } from "../lib/avatar.mjs";
 
 const USERNAME_RE = /^[A-Za-z0-9_]{3,20}$/;
-const USER_FIELDS = "id, username, role, created_at";
+const USER_FIELDS = "id, username, role, avatar_path, created_at";
 
 const json = (data, status = 200, headers = {}) =>
   new Response(JSON.stringify(data), {
@@ -43,7 +44,7 @@ async function getAccount(req, session) {
       "Set-Cookie": clearSessionCookie(req),
     });
   }
-  return json({ user: data });
+  return json({ user: withAvatar(data) });
 }
 
 // GET /api/account/username-available?username=...
@@ -91,7 +92,9 @@ async function changeUsername(req, session) {
   if (!data) return json({ error: "Sesión inválida" }, 401);
 
   // El nombre va dentro de la cookie, así que se vuelve a emitir
-  return json({ user: data }, 200, { "Set-Cookie": sessionCookie(req, data) });
+  return json({ user: withAvatar(data) }, 200, {
+    "Set-Cookie": sessionCookie(req, data),
+  });
 }
 
 // Comprueba la contraseña actual del usuario de la sesión.
@@ -155,6 +158,9 @@ async function deleteAccount(req, session) {
     }
     return serverError(error);
   }
+
+  // La cuenta ya no existe: se borran también sus archivos del bucket
+  await removeUserAvatars(session.id);
 
   return json({ ok: true }, 200, { "Set-Cookie": clearSessionCookie(req) });
 }
